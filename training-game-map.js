@@ -135,6 +135,37 @@ class TrainingGameMap {
     this.world.addChild(texture);
   }
 
+  drawScenicAssets(scene, width = scene.width, height = scene.height) {
+    const layer = new Graphics();
+    const accent = scene.palette.accent;
+    const shadow = scene.palette.shadow;
+    const ground = scene.palette.ground2;
+    if (scene.climate === "grassland") {
+      for (let i = 0; i < 12; i++) drawPine(layer, 90 + i * 125, 430 + (i % 4) * 78, i % 3 ? 1 : 1.25, shadow, ground);
+      for (let i = 0; i < 7; i++) drawBanner(layer, 260 + i * 190, 360 + (i % 3) * 120, accent, shadow);
+    } else if (scene.climate === "coast") {
+      for (let i = 0; i < 9; i++) drawSail(layer, 130 + i * 160, 725 + (i % 2) * 44, i % 3 ? 1 : 1.25, accent, shadow);
+      for (let i = 0; i < 8; i++) drawRock(layer, 80 + i * 205, 585 + (i % 3) * 52, ground, shadow);
+    } else if (scene.climate === "mountain") {
+      for (let i = 0; i < 9; i++) drawCrystal(layer, 120 + i * 165, 330 + (i % 4) * 85, i % 2 ? ground : accent, shadow);
+      for (let i = 0; i < 8; i++) drawBridgePost(layer, 220 + i * 170, 610 + (i % 2) * 38, accent, shadow);
+    } else if (scene.climate === "desert") {
+      for (let i = 0; i < 10; i++) drawRuin(layer, 120 + i * 150, 445 + (i % 3) * 90, i % 2 ? ground : accent, shadow);
+      for (let i = 0; i < 6; i++) drawPalm(layer, 180 + i * 240, 640 + (i % 2) * 55, shadow, accent);
+    } else if (scene.climate === "sky") {
+      for (let i = 0; i < 10; i++) drawAirship(layer, 90 + i * 150, 235 + (i % 4) * 90, i % 2 ? ground : accent, shadow);
+      for (let i = 0; i < 7; i++) drawBeacon(layer, 230 + i * 195, 560 + (i % 2) * 70, accent, shadow);
+    } else if (scene.climate === "space") {
+      for (let i = 0; i < 12; i++) drawSatellite(layer, 110 + i * 130, 135 + (i % 5) * 110, i % 2 ? ground : accent, shadow);
+      for (let i = 0; i < 6; i++) drawCrater(layer, 260 + i * 210, 610 + (i % 2) * 60, ground, shadow);
+    } else if (scene.climate === "abyss") {
+      for (let i = 0; i < 10; i++) drawSpire(layer, 95 + i * 155, 380 + (i % 4) * 95, i % 2 ? ground : accent, shadow);
+      for (let i = 0; i < 7; i++) drawArchive(layer, 230 + i * 190, 620 + (i % 2) * 65, accent, shadow);
+    }
+    layer.rect(0, 0, width, 1).fill({ color: 0xffffff, alpha: 0 });
+    this.world.addChild(layer);
+  }
+
   drawWorldRealm(scene, index) {
     const data = this.maps.find(map => map.code === scene.code) || {};
     const unlocked = Boolean(data.unlocked);
@@ -171,6 +202,7 @@ class TrainingGameMap {
     } else {
       g.circle(-55, -10, 30).fill(color);g.circle(45, -20, 36).fill(color);g.rect(-8, -75, 18, 80).fill(accent);g.poly([-35, -45, 35, -45, 0, -90]).fill(accent);
     }
+    drawClimateSigil(g, scene.climate, 0, 22, accent, color);
     container.addChild(g);
   }
 
@@ -224,6 +256,7 @@ class TrainingGameMap {
     }
     this.world.addChild(terrain);
     this.drawDecorations(scene);
+    this.drawScenicAssets(scene);
     this.drawMapTexture(scene.width, scene.height, scene.palette.accent, scene.climate);
     this.drawWeatherLayer(scene);
   }
@@ -405,7 +438,33 @@ class TrainingGameMap {
     if(this.animation){this.animation.elapsed+=deltaMS;const t=Math.min(1,this.animation.elapsed/this.animation.duration);this.animation.update(t);if(t>=1){const done=this.animation.complete;this.animation=null;done?.();}}
   }
 
-  updateLabels(){for(const button of this.labelButtons){const x=Number(button.dataset.x)*this.camera.scale+this.camera.x,y=Number(button.dataset.y)*this.camera.scale+this.camera.y;button.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,0) scale(${clamp(this.camera.scale,.72,1.05)})`;button.classList.toggle("offscreen",x<-180||y<-100||x>this.host.clientWidth+180||y>this.host.clientHeight+100);}}
+  updateLabels(){
+    const placed=[];
+    const renderScale=clamp(this.camera.scale,.72,1.05);
+    const candidates=[0,-42,42,-84,84,-126,126];
+    const visible=this.labelButtons.map(button=>{
+      const x=Number(button.dataset.x)*this.camera.scale+this.camera.x,y=Number(button.dataset.y)*this.camera.scale+this.camera.y;
+      const w=(button.offsetWidth||150)*renderScale,h=(button.offsetHeight||42)*renderScale;
+      const offscreen=x<-180||y<-120||x>this.host.clientWidth+180||y>this.host.clientHeight+120;
+      button.classList.toggle("offscreen",offscreen);
+      return{button,x,y,w,h,offscreen};
+    }).sort((a,b)=>a.y-b.y);
+    for(const item of visible){
+      if(item.offscreen){item.button.style.transform=`translate3d(${item.x}px,${item.y}px,0) translate(-50%,0) scale(${renderScale})`;continue;}
+      let best=candidates[0],bestPenalty=Infinity;
+      for(const dy of candidates){
+        const rect={left:item.x-item.w/2-5,right:item.x+item.w/2+5,top:item.y+dy-5,bottom:item.y+dy+item.h+5};
+        const overlap=placed.reduce((sum,other)=>sum+rectOverlap(rect,other),0);
+        const edge=Math.max(0,18-rect.top)+Math.max(0,rect.bottom-(this.host.clientHeight-18));
+        const penalty=overlap*1000+Math.abs(dy)*2+edge*16;
+        if(penalty<bestPenalty){bestPenalty=penalty;best=dy;if(!overlap&&!edge)break;}
+      }
+      const rect={left:item.x-item.w/2-5,right:item.x+item.w/2+5,top:item.y+best-5,bottom:item.y+best+item.h+5};
+      placed.push(rect);
+      item.button.style.zIndex=String(20+placed.length);
+      item.button.style.transform=`translate3d(${item.x}px,${item.y+best}px,0) translate(-50%,0) scale(${renderScale})`;
+    }
+  }
   dispatchMode(){this.host.dispatchEvent(new CustomEvent("training-map-mode",{detail:{mode:this.mode,map:this.activeMap}}));}
 
   setAudio(enabled){this.audioEnabled=Boolean(enabled);this.onStateChange?.({audio_enabled:this.audioEnabled});return this.audioEnabled;}
@@ -415,6 +474,24 @@ class TrainingGameMap {
   destroy(){this.destroyed=true;this.host?.classList.remove("is-ready");this.shell?.classList.remove("is-ready");const c=this.app?.canvas;if(c){c.removeEventListener("pointerdown",this.onPointerDown);c.removeEventListener("pointermove",this.onPointerMove);c.removeEventListener("pointerup",this.onPointerUp);c.removeEventListener("pointercancel",this.onPointerUp);c.removeEventListener("wheel",this.onWheel);}document.removeEventListener("visibilitychange",this.visibilityHandler);this.labelLayer.replaceChildren();this.audioContext?.close?.();this.app?.destroy(true,{children:true,texture:true});}
 }
 
+function rectOverlap(a,b){const x=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left));const y=Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));return x*y;}
+function drawPine(g,x,y,s,color,accent){g.rect(x-5*s,y-28*s,10*s,34*s).fill(color);g.poly([x-32*s,y-18*s,x,y-78*s,x+32*s,y-18*s]).fill(accent);g.poly([x-24*s,y-48*s,x,y-98*s,x+24*s,y-48*s]).fill({color:accent,alpha:.82});}
+function drawBanner(g,x,y,color,shadow){g.rect(x,y-58,5,70).fill(shadow);g.poly([x+5,y-58,x+46,y-48,x+5,y-31]).fill(color);g.circle(x,y+12,13).fill({color:shadow,alpha:.45});}
+function drawSail(g,x,y,s,color,shadow){g.ellipse(x,y+22*s,54*s,13*s).fill({color:shadow,alpha:.38});g.rect(x-3*s,y-48*s,6*s,62*s).fill(shadow);g.poly([x+4*s,y-46*s,x+48*s,y-4*s,x+4*s,y+10*s]).fill(color);g.poly([x-5*s,y-39*s,x-36*s,y-2*s,x-5*s,y+9*s]).fill({color:0xffffff,alpha:.62});}
+function drawRock(g,x,y,color,shadow){g.poly([x-38,y+18,x-23,y-20,x+8,y-35,x+41,y+12,x+26,y+28]).fill(color).stroke({color:shadow,width:3,alpha:.35});}
+function drawCrystal(g,x,y,color,shadow){g.poly([x,y-58,x+27,y-10,x+8,y+26,x-20,y+10]).fill(color).stroke({color:shadow,width:3,alpha:.35});g.poly([x+12,y-34,x+40,y+8,x+18,y+34]).fill({color,alpha:.55});}
+function drawBridgePost(g,x,y,color,shadow){g.rect(x-8,y-45,16,68).fill(shadow);g.circle(x,y-52,12).fill(color);g.moveTo(x-34,y-12).lineTo(x+34,y-12).stroke({color,width:5,alpha:.62});}
+function drawRuin(g,x,y,color,shadow){g.rect(x-28,y-58,16,74).fill(color);g.rect(x+14,y-46,16,62).fill(color);g.rect(x-38,y-63,80,13).fill(shadow);g.circle(x,y+22,40).stroke({color:shadow,width:4,alpha:.32});}
+function drawPalm(g,x,y,trunk,leaf){g.moveTo(x,y+20).bezierCurveTo(x-8,y-15,x+10,y-36,x+2,y-72).stroke({color:trunk,width:9});for(let i=0;i<5;i++){const a=-Math.PI*.9+i*Math.PI*.32;g.ellipse(x+Math.cos(a)*28,y-75+Math.sin(a)*13,34,8).fill({color:leaf,alpha:.7});}}
+function drawAirship(g,x,y,color,shadow){g.ellipse(x,y,62,24).fill(color).stroke({color:shadow,width:4,alpha:.34});g.rect(x-24,y+22,48,18).fill(shadow);g.moveTo(x-45,y+8).lineTo(x-22,y+34).moveTo(x+45,y+8).lineTo(x+22,y+34).stroke({color:shadow,width:3,alpha:.45});}
+function drawBeacon(g,x,y,color,shadow){g.rect(x-16,y-70,32,84).fill(shadow);g.circle(x,y-80,19).fill({color,alpha:.82});g.circle(x,y-80,42).stroke({color,width:3,alpha:.25});}
+function drawSatellite(g,x,y,color,shadow){g.circle(x,y,16).fill(color);g.rect(x-58,y-10,38,20).fill({color:shadow,alpha:.7});g.rect(x+20,y-10,38,20).fill({color:shadow,alpha:.7});g.moveTo(x-20,y).lineTo(x+20,y).stroke({color,width:3,alpha:.45});}
+function drawCrater(g,x,y,color,shadow){g.ellipse(x,y,74,25).fill({color:shadow,alpha:.32});g.ellipse(x,y-5,52,16).stroke({color,width:5,alpha:.38});}
+function drawSpire(g,x,y,color,shadow){g.poly([x-24,y+34,x-9,y-62,x+9,y-62,x+27,y+34]).fill(shadow);g.poly([x-10,y-62,x,y-105,x+11,y-62]).fill(color);g.circle(x,y-74,7).fill({color:0xffffff,alpha:.3});}
+function drawArchive(g,x,y,color,shadow){g.rect(x-38,y-44,76,66).fill(shadow);g.rect(x-24,y-62,48,20).fill(color);g.rect(x-18,y-20,10,42).fill(color);g.rect(x+8,y-20,10,42).fill(color);}
+function drawClimateSigil(g,climate,x,y,color,base){
+  if(climate==="coast")drawSail(g,x,y,.55,color,base);else if(climate==="mountain")drawCrystal(g,x,y,color,base);else if(climate==="desert")drawRuin(g,x,y,color,base);else if(climate==="sky")drawAirship(g,x,y,color,base);else if(climate==="space")drawSatellite(g,x,y,color,base);else if(climate==="abyss")drawSpire(g,x,y,color,base);else drawPine(g,x,y,.7,base,color);
+}
 function drawLandmark(scene,index,state){
   const active=state!=="undiscovered"&&state!=="discovered",mastered=state==="mastered";const wall=active?scene.palette.ground2:0x777b74,roof=mastered?scene.palette.accent:active?scene.palette.shadow:0x585d58;
   const g=new Graphics();
