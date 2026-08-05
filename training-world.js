@@ -151,7 +151,7 @@ export function createTrainingWorld({ api, $, $$, esc, toast, nowText, openModal
   function openRegionDrawer(region,quest) {
     if(!region)return;state.selectedRegion=region;
     const drawer=$("#trainingRegionDrawer");drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');
-    $("#trainingDrawerType").textContent=region.core?'CORE ALGORITHM OUTPOST':'OPTIONAL RELIC';$("#trainingDrawerName").textContent=region.name||'算法据点';
+    $("#trainingDrawerType").textContent=region.core?'核心算法':'扩展算法';$("#trainingDrawerName").textContent=region.name||'算法据点';
     const percent=Number(region.percent||0);$("#trainingDrawerPercent").textContent=`${percent}%`;$("#trainingDrawerProgressBar").style.width=`${percent}%`;
     $("#trainingDrawerExplanation").textContent=region.explanation||region.description||'尚无可靠训练证据。';
     $("#trainingDrawerEvidence").innerHTML=`<span><b>${Number(region.solved||0)}</b>有效 AC</span><span><b>${Number(region.evidence||0).toFixed(1)} / ${Number(region.evidence_target||0)}</b>广度证据</span><span><b>${Number(region.upper_evidence||0).toFixed(1)} / ${Number(region.upper_target||0)}</b>上段难度</span><span><b>${Number(region.covered_skills||0)} / ${Number(region.required_skills||0)}</b>子技能覆盖</span><span><b>${Number(region.active_days||0)} / ${Number(region.required_days||4)}</b>训练日期</span><span><b>${region.confidence==='high'?'高':region.confidence==='medium'?'中':'低'}</b>判断置信度</span>`;

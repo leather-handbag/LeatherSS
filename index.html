@@ -151,7 +151,7 @@
 
         <div id="vaultWorkspace" class="vault-workspace hidden">
           <div class="workspace-head">
-            <div><span class="eyebrow">MY CODE VAULT</span><h1 id="vaultName">代码模板库</h1><p id="vaultStats">0 个分区 · 0 个模板</p></div>
+            <div><span class="eyebrow">模板库</span><h1 id="vaultName">代码模板库</h1><p id="vaultStats">0 个分区 · 0 个模板</p></div>
             <div class="head-buttons">
               <button class="btn ghost" id="importVaultBtn">导入备份</button>
               <button class="btn ghost" id="exportVaultBtn">导出密文</button>
@@ -262,7 +262,7 @@
             <nav class="game-map-index" id="trainingGameMapIndex" aria-label="七域地图索引"></nav>
             <aside class="game-region-drawer" id="trainingRegionDrawer" aria-live="polite" aria-hidden="true">
               <button type="button" class="game-drawer-close" id="trainingRegionDrawerClose" aria-label="关闭据点详情"><i data-lucide="x"></i></button>
-              <span class="eyebrow" id="trainingDrawerType">ALGORITHM OUTPOST</span><h2 id="trainingDrawerName">算法据点</h2>
+              <span class="eyebrow" id="trainingDrawerType">算法区域</span><h2 id="trainingDrawerName">算法据点</h2>
               <div class="game-drawer-progress"><span><i id="trainingDrawerProgressBar"></i></span><b id="trainingDrawerPercent">0%</b></div>
               <p id="trainingDrawerExplanation">选择地图上的算法据点查看真实训练证据。</p>
               <div class="game-drawer-evidence" id="trainingDrawerEvidence"></div>
@@ -288,22 +288,22 @@
           <section class="atlas-panel legacy-atlas"><div class="training-section-head"><div><span class="eyebrow">能力地图</span><h2>七域进度</h2></div><p>完成核心区域或达到高难题标准后解锁地图。</p></div><div class="map-trail" id="trainingMapTrail" role="list"></div></section>
 
           <div class="training-main-grid legacy-atlas">
-            <section class="atlas-panel region-panel"><div class="training-section-head"><div><span class="eyebrow">ACTIVE MAP</span><h2 id="trainingActiveMapTitle">启程平原</h2></div><span class="model-badge" id="trainingModelBadge">模型 v1</span></div><div class="map-region-grid" id="trainingRegionGrid"></div></section>
+            <section class="atlas-panel region-panel"><div class="training-section-head"><div><span class="eyebrow">当前地图</span><h2 id="trainingActiveMapTitle">启程平原</h2></div><span class="model-badge" id="trainingModelBadge">模型 v1</span></div><div class="map-region-grid" id="trainingRegionGrid"></div></section>
              <aside class="atlas-panel recommendation-panel"><div class="training-section-head"><div><span class="eyebrow">今日建议</span><h2>推荐训练</h2></div><button class="text-btn" id="trainingRerollBtn" type="button">换一批</button></div><div id="trainingRecommendationList" class="recommendation-list"></div></aside>
           </div>
 
-          <section class="atlas-panel heatmap-panel"><div class="training-section-head"><div><span class="eyebrow">ACTIVITY</span><h2>做题热力图</h2></div><div class="heatmap-filters"><select id="trainingHeatmapRange" aria-label="热力图时间范围"><option value="year">最近一年</option><option value="calendar">本自然年</option><option value="all">全部时间</option></select><select id="trainingHeatmapPlatform" aria-label="热力图平台"><option value="">全部平台</option><option value="codeforces">Codeforces</option><option value="atcoder">AtCoder</option></select></div></div><div class="training-heatmap-scroll"><div class="training-heatmap" id="trainingHeatmap" role="grid" aria-label="每日做题热力图"></div></div><div class="heatmap-detail" id="trainingHeatmapDetail">选择一个日期查看 AC、尝试数与平台分布。</div></section>
+          <section class="atlas-panel heatmap-panel"><div class="training-section-head"><div><span class="eyebrow">训练活跃</span><h2>做题热力图</h2></div><div class="heatmap-filters"><select id="trainingHeatmapRange" aria-label="热力图时间范围"><option value="year">最近一年</option><option value="calendar">本自然年</option><option value="all">全部时间</option></select><select id="trainingHeatmapPlatform" aria-label="热力图平台"><option value="">全部平台</option><option value="codeforces">Codeforces</option><option value="atcoder">AtCoder</option></select></div></div><div class="training-heatmap-scroll"><div class="training-heatmap" id="trainingHeatmap" role="grid" aria-label="每日做题热力图"></div></div><div class="heatmap-detail" id="trainingHeatmapDetail">选择日期查看通过数、尝试数和平台分布。</div></section>
 
-          <section class="atlas-panel monthly-report-panel" id="trainingMonthlyReportPanel"><div class="training-section-head"><div><span class="eyebrow">MONTHLY REVIEW</span><h2>月度学习报告</h2></div><p>每月 2 日 00:20 生成上月私密报告。</p></div><div class="monthly-report-layout"><aside id="trainingReportArchive" class="report-archive"><div class="training-loading">正在读取报告归档……</div></aside><div id="trainingReportDetail"><div class="training-empty">报告只对本人可见。</div></div></div></section>
+          <section class="atlas-panel monthly-report-panel" id="trainingMonthlyReportPanel"><div class="training-section-head"><div><span class="eyebrow">月度报告</span><h2>学习总结</h2></div><p>每月自动生成上月私密报告。</p></div><div class="monthly-report-layout"><aside id="trainingReportArchive" class="report-archive"><div class="training-loading">正在读取报告……</div></aside><div id="trainingReportDetail"><div class="training-empty">报告仅本人可见。</div></div></div></section>
 
           <div class="training-insight-grid">
-            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">SKILL RADAR</span><h2>能力轮廓</h2></div></div><div class="skill-radar" id="trainingRadar"></div></section>
-            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">FIELD REPORT</span><h2>强弱项报告</h2></div></div><div class="assessment-list" id="trainingAssessmentList"></div></section>
+            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">能力分布</span><h2>能力轮廓</h2></div></div><div class="skill-radar" id="trainingRadar"></div></section>
+            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">能力分析</span><h2>强弱项</h2></div></div><div class="assessment-list" id="trainingAssessmentList"></div></section>
           </div>
 
           <div class="training-insight-grid">
-            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">EXPEDITION LOG</span><h2>远征日志</h2></div></div><div class="expedition-log-list" id="trainingLogList"></div></section>
-            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">EXPLORER RANKING</span><h2>探险榜</h2></div></div><div class="explorer-ranking" id="trainingExplorerRanking"></div></section>
+            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">训练记录</span><h2>近期记录</h2></div></div><div class="expedition-log-list" id="trainingLogList"></div></section>
+            <section class="atlas-panel"><div class="training-section-head"><div><span class="eyebrow">训练排行</span><h2>排行榜</h2></div></div><div class="explorer-ranking" id="trainingExplorerRanking"></div></section>
           </div>
         </div>
       </section>
@@ -322,7 +322,7 @@
       </section>
 
       <section class="page" id="page-blog-editor" data-title="博客编辑器">
-        <div class="blog-editor-page-head"><button class="text-btn" id="blogEditorBackBtn" type="button">← 返回我的文章</button><div><span class="eyebrow" id="blogEditorMode">NEW ARTICLE</span><span id="blogSaveHint">尚未保存</span></div></div>
+        <div class="blog-editor-page-head"><button class="text-btn" id="blogEditorBackBtn" type="button">← 返回我的文章</button><div><span class="eyebrow" id="blogEditorMode">新文章</span><span id="blogSaveHint">尚未保存</span></div></div>
         <form id="blogEditor" class="blog-editor blog-editor-page">
           <div class="blog-editor-top">
             <input id="blogTitle" class="blog-title-input" maxlength="100" placeholder="文章标题" required>
@@ -411,7 +411,7 @@
         </div>
         <div id="accountProfilePanel" class="hidden">
           <div class="workspace-head"><div><span class="eyebrow">账号主页</span><h1>我的主页</h1><p>查看训练概况和常用入口。</p></div><a class="btn primary" href="#settings">打开设置</a></div>
-          <div class="account-home-grid"><section class="settings-card profile-level-card"><h2>当前等级</h2><div id="accountLevelSummary"></div><div class="account-home-actions"><a class="btn ghost small" id="myPublicProfileBtn" href="#profile">查看公开主页</a><a class="btn ghost small" href="#training-world">进入算法远征</a></div></section><section class="settings-card account-training-card"><span class="eyebrow">ALGORITHM EXPEDITION</span><h2>远征摘要</h2><div id="accountTrainingSummary"><p>正在读取训练地图……</p></div></section><section class="settings-card"><span class="eyebrow">QUICK ACCESS</span><h2>常用入口</h2><div class="account-quick-links"><a href="#roadmap">任务导图 <span>→</span></a><a href="#blogs">我的博客 <span>→</span></a><a href="#favorites">我的收藏 <span>→</span></a><a href="#settings">隐私与账号 <span>→</span></a></div></section></div>
+          <div class="account-home-grid"><section class="settings-card profile-level-card"><h2>当前等级</h2><div id="accountLevelSummary"></div><div class="account-home-actions"><a class="btn ghost small" id="myPublicProfileBtn" href="#profile">查看公开主页</a><a class="btn ghost small" href="#training-world">进入训练分析</a></div></section><section class="settings-card account-training-card"><span class="eyebrow">训练分析</span><h2>训练摘要</h2><div id="accountTrainingSummary"><p>正在读取训练数据……</p></div></section><section class="settings-card"><span class="eyebrow">快捷入口</span><h2>常用入口</h2><div class="account-quick-links"><a href="#roadmap">任务导图 <span>→</span></a><a href="#blogs">我的博客 <span>→</span></a><a href="#favorites">我的收藏 <span>→</span></a><a href="#settings">隐私与账号 <span>→</span></a></div></section></div>
         </div>
       </section>
 
@@ -440,9 +440,9 @@
             <label>个人简介<textarea id="profileBio" maxlength="300" placeholder="介绍你的训练方向、目标或擅长领域"></textarea></label>
             <p class="form-error" id="profileError"></p><button class="btn primary" type="submit">保存资料</button>
           </form>
-          <section class="settings-card training-bind-settings"><div class="settings-card-head"><div><span class="eyebrow">PLATFORM BINDING</span><h2>竞赛平台绑定</h2></div><small>只读取公开提交元数据，绝不需要平台密码。</small></div><div id="trainingBindingCards" class="binding-card-list"></div><p class="provider-disabled-note">洛谷暂未提供允许使用的提交记录接口，Leather 已暂停相关功能，待获得官方授权后恢复。</p></section>
-          <section class="settings-card avatar-frame-settings"><div class="settings-card-head"><div><span class="eyebrow">AVATAR FRAMES</span><h2>成就头像框</h2></div><small>头像框解锁后永久保留，可随时切换。</small></div><div id="avatarFrameCabinet" class="avatar-frame-cabinet"><div class="training-loading">正在打开头像框陈列柜……</div></div></section>
-          <form id="trainingPrivacyForm" class="settings-card"><span class="eyebrow">TRAINING PRIVACY</span><h2>算法画像隐私</h2><p class="settings-hint">默认公开。关闭热力图后仅你、管理员和站长可见，管理员访问会留下审计记录。</p><label class="switch-setting"><input id="privacyAccountsPublic" type="checkbox"><span></span><b>公开平台账号</b></label><label class="switch-setting"><input id="privacyHeatmapPublic" type="checkbox"><span></span><b>公开做题热力图</b></label><label class="switch-setting"><input id="privacyMapPublic" type="checkbox"><span></span><b>公开能力地图与强弱项</b></label><label class="switch-setting"><input id="privacyRecentPublic" type="checkbox"><span></span><b>公开近期做题记录</b></label><button class="btn primary" type="submit">保存隐私设置</button><details class="privacy-audit"><summary>私密热力图访问记录</summary><div id="trainingAccessAudit">暂无访问记录。</div></details></form>
+          <section class="settings-card training-bind-settings"><div class="settings-card-head"><div><span class="eyebrow">平台绑定</span><h2>竞赛平台</h2></div><small>仅读取公开提交数据，不需要平台密码。</small></div><div id="trainingBindingCards" class="binding-card-list"></div><p class="provider-disabled-note">洛谷数据接口暂不可用，相关功能已暂停。</p></section>
+          <section class="settings-card avatar-frame-settings"><div class="settings-card-head"><div><span class="eyebrow">头像框</span><h2>成就头像框</h2></div><small>解锁后可随时切换。</small></div><div id="avatarFrameCabinet" class="avatar-frame-cabinet"><div class="training-loading">正在读取头像框……</div></div></section>
+          <form id="trainingPrivacyForm" class="settings-card"><span class="eyebrow">训练隐私</span><h2>公开范围</h2><p class="settings-hint">选择其他用户可以查看的训练数据。</p><label class="switch-setting"><input id="privacyAccountsPublic" type="checkbox"><span></span><b>公开平台账号</b></label><label class="switch-setting"><input id="privacyHeatmapPublic" type="checkbox"><span></span><b>公开做题热力图</b></label><label class="switch-setting"><input id="privacyMapPublic" type="checkbox"><span></span><b>公开能力地图与强弱项</b></label><label class="switch-setting"><input id="privacyRecentPublic" type="checkbox"><span></span><b>公开近期做题记录</b></label><button class="btn primary" type="submit">保存隐私设置</button><details class="privacy-audit"><summary>私密数据访问记录</summary><div id="trainingAccessAudit">暂无访问记录。</div></details></form>
           <form id="blogSettingsForm" class="settings-card"><h2>博客自动保存</h2><label class="switch-setting"><input id="blogAutosaveEnabled" type="checkbox"><span></span><b>开启自动保存</b></label><small>开启后每 30 分钟保存一次，并生成可恢复的博客版本；关闭后仅手动保存。</small><button class="btn ghost small" type="submit">保存设置</button></form>
           <form id="passwordForm" class="settings-card"><h2>修改密码</h2><label>新密码<input id="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label><label>确认新密码<input id="newPasswordConfirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label><p class="form-error" id="passwordError"></p><button class="btn dark" type="submit">更新密码</button></form>
         </div>
@@ -452,9 +452,9 @@
         <div class="workspace-head checkin-head"><div><span class="eyebrow">每日签到</span><h1>抽取今日数字。</h1><p>每天可签到一次，展示十次抽取中的最高评级。</p></div><a class="btn ghost" href="#leaderboard">查看排行榜</a></div>
         <div class="checkin-layout">
           <section class="rng-card"><div class="rng-date" id="checkinDate">今日签到</div><div class="rng-number rarity-color-common" id="checkinNumber">------</div><div class="rarity-badge common" id="checkinRarity">等待抽取</div><p id="checkinMessage">点击按钮完成十次独立抽取。</p><button class="btn primary wide" id="dailyCheckinBtn">抽取幸运数字并签到</button></section>
-          <section class="rarity-rules"><span class="eyebrow">RARITY RULES</span><h2>稀有度规则</h2><div class="rarity-rule-list"><article class="chromatic"><b>炫彩</b><span>精确抽中 111101</span></article><article class="legendary"><b>传说</b><span>六位相同、完整正序或倒序</span></article><article class="epic"><b>史诗</b><span>回文、两组三位相同、四位以上相同</span></article><article class="rare"><b>稀有</b><span>刻子、三组对子</span></article><article class="uncommon"><b>少见</b><span>对子、三位顺子</span></article><article class="common"><b>普通</b><span>没有命中特殊数字形态</span></article></div><p>每天十次独立抽取并展示最高评级；稀有度不额外增加活跃积分。</p></section>
+          <section class="rarity-rules"><span class="eyebrow">稀有度</span><h2>评级规则</h2><div class="rarity-rule-list"><article class="chromatic"><b>炫彩</b><span>精确抽中 111101</span></article><article class="legendary"><b>传说</b><span>六位相同、完整正序或倒序</span></article><article class="epic"><b>史诗</b><span>回文、两组三位相同、四位以上相同</span></article><article class="rare"><b>稀有</b><span>刻子、三组对子</span></article><article class="uncommon"><b>少见</b><span>对子、三位顺子</span></article><article class="common"><b>普通</b><span>没有命中特殊数字形态</span></article></div><p>每天抽取十次并展示最高评级，稀有度不影响活跃积分。</p></section>
         </div>
-        <section class="checkin-history"><div class="comment-title"><div><span class="eyebrow">HISTORY</span><h2>我的签到记录</h2></div><span id="checkinHistoryCount">0 次</span></div><div id="checkinHistoryList" class="checkin-history-list"></div></section>
+        <section class="checkin-history"><div class="comment-title"><div><span class="eyebrow">签到记录</span><h2>历史签到</h2></div><span id="checkinHistoryCount">0 次</span></div><div id="checkinHistoryList" class="checkin-history-list"></div></section>
       </section>
 
       <section class="page" id="page-leaderboard" data-title="排行榜">

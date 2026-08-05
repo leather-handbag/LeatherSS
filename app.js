@@ -827,7 +827,7 @@ function renderMyBlogs() {
   });
 }
 function showBlogEditor(blog = null) {
-  $("#blogEditorMode").textContent = blog ? "EDIT ARTICLE" : "NEW ARTICLE";
+  $("#blogEditorMode").textContent = blog ? "编辑文章" : "新文章";
   $("#blogTitle").value = blog?.title || ""; $("#blogAuthor").value = api.cloud.profile?.display_name || blog?.author || localStorage.getItem("leather-blog-author-v1") || "";
   $("#blogVisibility").value = blog?.visibility || "private"; $("#blogTags").value = (blog?.tags || []).join(", ");
   $("#blogSummary").value = blog?.summary || ""; $("#blogContent").value = blog?.content || "";
