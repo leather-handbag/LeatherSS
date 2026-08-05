@@ -1,0 +1,174 @@
+/* Readability pass: keep supporting text compact without dropping below a clear size. */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+}
+
+.brand small,
+.sidebar-foot small,
+.floating-card small,
+.gate-tip,
+.page-item > span,
+.tag,
+.version-chip,
+.console-head span,
+.roadmap-legend,
+.level-label small,
+.level-actions button,
+.task-card p,
+.task-card footer,
+.my-blog-item p,
+.blog-item-line,
+.visibility-badge,
+.write-toolbar small,
+.blog-editor-actions > span,
+.comment-form small,
+.comment-item span,
+.article-header > div:last-child,
+.avatar-setting small,
+.profile-level-card p,
+.auth-captcha small,
+.rarity-rule-list span,
+.rarity-rules > p,
+.checkin-chip span,
+.leaderboard-toolbar > span,
+.rank-user small,
+.profile-stats span,
+.admin-card-head p,
+.audit-row,
+.discussion-compose label,
+.discussion-reply-context,
+.discussion-reply-target,
+.notification-item span,
+.favorite-folder b,
+.favorite-folder span,
+.favorite-head span,
+.article-engagement > span,
+.achievement-grid p,
+.profile-social-item small,
+.notification-tabs button,
+#authAlternativeActions > small,
+.home-status-grid small {
+  font-size: 11px !important;
+  line-height: 1.55;
+}
+
+.search-box input,
+.template-toolbar select,
+.field-row input,
+.field-row select,
+.text-btn,
+.run-controls label,
+.run-controls input,
+.run-controls select,
+.runtime-note p,
+.dropdown button,
+.empty-list,
+.add-task-card,
+.level-empty,
+.modal label,
+.blog-list-tools select,
+.square-toolbar select,
+.blog-meta-fields label,
+.square-toolbar > span,
+.square-empty p,
+.comment-item b,
+.comment-title > span,
+.private-article-note,
+.readonly-banner,
+.config-banner,
+.account-chip,
+.auth-card label,
+.settings-card label,
+.rarity-badge,
+.rng-card p,
+.admin-row b,
+.blog-library-tools select,
+.blog-library-grid .my-blog-item p,
+.blog-writing-split header b,
+.discussion-tabs button,
+.notification-item b,
+.switch-setting b,
+.article-engagement select,
+.engagement-btn,
+.admin-content-preview p,
+.admin-content-preview li,
+.ranking-tabs button,
+.luck-period-tabs button,
+.account-password-dialog p,
+.account-password-dialog label {
+  font-size: 12px !important;
+  line-height: 1.6;
+}
+
+.workspace-head p,
+.section-heading > p,
+.feature-card p,
+.feature-card li,
+.principle-list p,
+.gate-info > p,
+.account-gate-copy p,
+.account-gate-copy li {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* Training pages contain dense metrics; raise only labels and explanatory copy. */
+.expedition-avatar small,
+.source-pill small,
+.map-node small,
+.map-node em,
+.map-region p,
+.radar-caption,
+.assessment-row p,
+.expedition-log-list p,
+.explorer-ranking small,
+.account-training-metrics span,
+.binding-card > p,
+.privacy-audit p,
+.admin-training-summary span,
+.admin-training-columns p,
+.ability-estimate-grid > span,
+.ability-estimate-panel > p,
+.report-month span,
+.learning-report header p,
+.report-columns li,
+.learning-report > footer,
+.provider-disabled-note,
+.avatar-frame-card b,
+.game-map-loading small,
+.game-map-location span,
+.game-map-tip,
+.game-drawer-evidence span,
+.game-drawer-quest p {
+  font-size: 11px !important;
+  line-height: 1.55;
+}
+
+.expedition-metrics span,
+.source-pill span,
+.quest-card p,
+.heatmap-filters select,
+.heatmap-detail,
+.training-empty,
+.training-loading,
+.account-training-card > p,
+.settings-hint,
+.privacy-audit summary,
+.modal-help,
+.ability-estimate-panel .training-section-head > b,
+.report-columns h4,
+.game-map-label span,
+.game-region-drawer > p {
+  font-size: 12px !important;
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .workspace-head p,
+  .hero-copy > p,
+  .section-heading > p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}

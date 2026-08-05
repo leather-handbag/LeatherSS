@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="training-world.css">
   <link rel="stylesheet" href="training-game-map.css">
+  <link rel="stylesheet" href="readability.css">
 </head>
 <body>
   <div class="app-shell">
@@ -58,12 +59,12 @@
       <section class="page active" id="page-home" data-title="首页">
         <div class="hero">
           <div class="hero-copy">
-            <span class="eyebrow">FOR OI / ICPC LEARNERS</span>
-            <h1>把散落的代码、验证<br>和计划，收回一个工作台。</h1>
-            <p>Leather 是面向竞赛训练的个人工作站。访客可以阅读公开内容，登录后可安全保存模板、计划与博客，并参与讨论和每日签到。</p>
+            <span class="eyebrow">竞赛训练工作台</span>
+            <h1>代码、对拍、计划，<br>一处完成。</h1>
+            <p>集中管理模板、任务和训练记录。登录后自动同步。</p>
             <div class="hero-actions">
-              <a class="btn primary" href="#vault">建立我的模板库 <span>→</span></a>
-              <a class="btn ghost" href="#stress">开始一次对拍</a>
+              <a class="btn primary" href="#vault">打开模板库 <span>→</span></a>
+              <a class="btn ghost" href="#stress">开始对拍</a>
             </div>
           </div>
           <div class="hero-visual" aria-hidden="true">
@@ -85,43 +86,43 @@
         </div>
 
         <div class="section-heading">
-          <div><span class="eyebrow">ONE DESK, FIVE TOOLS</span><h2>为训练中的真实痛点而做</h2></div>
-          <p>登录后按账号同步模板、计划与文章；公开内容仍可直接阅读。</p>
+          <div><span class="eyebrow">核心工具</span><h2>训练所需，直接使用。</h2></div>
+          <p>公开内容可直接阅读；编辑和发布需要登录。</p>
         </div>
         <div class="feature-grid">
           <a class="feature-card tone-green" href="#vault">
             <span class="feature-no">01</span><div class="feature-icon">{ }</div>
-            <h3>账号模板库</h3><p>登录即进入自己的模板空间。分区、标签与语言筛选，让板子真正好找。</p>
+            <h3>模板库</h3><p>按分区、语言和标签管理常用代码。</p>
             <ul><li>Supabase RLS 账号隔离</li><li>保存即生成版本快照</li><li>逐行查看代码差异</li></ul><b class="card-link">打开模板库 →</b>
           </a>
           <a class="feature-card tone-orange" href="#stress">
             <span class="feature-no">02</span><div class="feature-icon">A ≟ B</div>
-            <h3>可靠代码对拍</h3><p>同一份随机数据交给正解和暴力，自动定位第一组不同结果，并展示完整现场。</p>
+            <h3>代码对拍</h3><p>对比正解与暴力，保留首个错误样例。</p>
             <ul><li>隔离运行，支持超时中止</li><li>随机数组、整数、图模板</li><li>可复现的随机种子</li></ul><b class="card-link">进入对拍页 →</b>
           </a>
           <a class="feature-card tone-blue" href="#roadmap">
             <span class="feature-no">03</span><div class="feature-icon">◎</div>
-            <h3>分层任务导图</h3><p>把最重要的事放在最上层。每层容纳多个任务，拖动调整顺序，训练重点一眼可见。</p>
+            <h3>任务计划</h3><p>按优先级分层安排训练任务。</p>
             <ul><li>按层表达优先级</li><li>任务可跨层移动</li><li>自动统计完成进度</li></ul><b class="card-link">规划训练任务 →</b>
           </a>
           <a class="feature-card tone-green" href="#blogs">
             <span class="feature-no">04</span><div class="feature-icon"># ✎</div>
-            <h3>Markdown 博客</h3><p>记录题解、训练总结与算法笔记。公开或私有由你决定，Markdown 与 LaTeX 公式即时预览。</p>
+            <h3>训练博客</h3><p>用 Markdown 记录题解、总结和笔记。</p>
             <ul><li>私有与公开可见性</li><li>安全 Markdown 渲染</li><li>KaTeX 数学公式</li></ul><b class="card-link">开始写博客 →</b>
           </a>
           <a class="feature-card tone-orange" href="#square">
             <span class="feature-no">05</span><div class="feature-icon">▦ …</div>
-            <h3>文章广场与社区</h3><p>浏览、点赞和收藏公开文章，在讨论区交流算法、日常话题或反馈站务问题。</p>
+            <h3>文章与讨论</h3><p>阅读公开文章，收藏并参与讨论。</p>
             <ul><li>文章与工作站两类评论</li><li>变体敏感词检查</li><li>重复内容与频率限制</li></ul><b class="card-link">逛逛文章广场 →</b>
           </a>
         </div>
 
         <div class="principles">
-          <div><span class="eyebrow">WHY LEATHER</span><h2>克制，但足够耐用。</h2></div>
+          <div><span class="eyebrow">设计原则</span><h2>清楚、可靠、可控。</h2></div>
           <div class="principle-list">
-            <article><b>01</b><div><h3>账号隔离</h3><p>模板、私有文章和计划由数据库 RLS 隔离，其他普通用户无法读取。</p></div></article>
-            <article><b>02</b><div><h3>部署清晰</h3><p>前端由 GitHub Pages 托管，账号和数据由 Supabase 管理，构建过程不携带服务端密钥。</p></div></article>
-            <article><b>03</b><div><h3>安全边界</h3><p>前端负责即时提示，数据库触发器负责最终审核、硬删除、封禁和审计。</p></div></article>
+            <article><b>01</b><div><h3>数据隔离</h3><p>私有数据按账号隔离。</p></div></article>
+            <article><b>02</b><div><h3>部署明确</h3><p>前端与账号数据分开管理。</p></div></article>
+            <article><b>03</b><div><h3>服务端校验</h3><p>权限和内容规则由服务端最终执行。</p></div></article>
           </div>
         </div>
       </section>
@@ -129,9 +130,9 @@
       <section class="page" id="page-vault" data-title="模板库">
         <div id="vaultGate" class="gate-wrap">
           <div class="gate-info">
-            <span class="eyebrow">OFFLINE COMPATIBILITY MODE</span>
-            <h1>离线模板库，<br>仍由本机密码保护。</h1>
-            <p>这里只在 Supabase 未配置时作为兼容模式出现。正式账号模式会直接加载云端模板，不要求单独设置模板密码。</p>
+            <span class="eyebrow">本地模式</span>
+            <h1>打开本地模板库</h1>
+            <p>仅在云端未配置时使用。本地内容由密码加密。</p>
             <div class="security-note"><span>⌾</span><div><b>浏览器原生加密</b><small>PBKDF2 派生密钥 · AES-256-GCM 验证与加密</small></div></div>
           </div>
           <form class="gate-card" id="vaultForm">
@@ -144,7 +145,7 @@
             <label class="confirm-field hidden" id="confirmField">确认密码<input id="vaultConfirm" type="password" autocomplete="new-password" minlength="6" placeholder="再次输入密码"></label>
             <p class="form-error" id="vaultError" role="alert"></p>
             <button class="btn primary wide" id="vaultSubmit" type="submit">解锁代码库 <span>→</span></button>
-            <small class="gate-tip">提示：相同关键字与密码只会打开同一个本地代码库。</small>
+            <small class="gate-tip">关键字和密码共同确定本地代码库。</small>
           </form>
         </div>
 
@@ -196,7 +197,7 @@
 
       <section class="page" id="page-stress" data-title="代码对拍">
         <div class="workspace-head stress-head">
-          <div><span class="eyebrow">STRESS TEST</span><h1>让随机数据替你找错。</h1><p>相同输入分别运行正解和暴力；输出一旦不同，立即保留可复现现场。</p></div>
+          <div><span class="eyebrow">代码对拍</span><h1>快速定位错误。</h1><p>使用同一组数据对比两份程序，自动保留首个差异。</p></div>
           <div class="run-controls">
             <label>运行语言<select id="stressLanguage"><option value="js">JavaScript（在线）</option><option value="cpp">C++14（本地脚本）</option></select></label>
             <label>数据组数<input id="caseCount" type="number" min="1" max="5000" value="100"></label>
@@ -229,7 +230,7 @@
 
       <section class="page" id="page-roadmap" data-title="任务导图">
         <div class="workspace-head roadmap-head">
-          <div><span class="eyebrow">TRAINING ROADMAP</span><h1>先做重要的，再做更多的。</h1><p>越靠上的层级优先级越高。拖动任务卡可以在同层排序，也可以移动到其他层。</p></div>
+          <div><span class="eyebrow">任务计划</span><h1>按优先级安排训练。</h1><p>上层优先级更高，任务可拖动排序或跨层移动。</p></div>
           <div class="roadmap-actions"><div class="progress-ring" id="progressRing"><b>0%</b></div><button class="btn ghost" id="resetRoadmapBtn">载入示例</button><button class="btn primary" id="addLevelBtn">＋ 添加层级</button></div>
         </div>
         <div class="roadmap-legend"><span><i class="priority high"></i>上层优先</span><span><i class="priority low"></i>下层蓄力</span><span>拖动卡片调整层级与顺序</span></div>
@@ -238,10 +239,10 @@
 
       <section class="page training-world-page" id="page-training-world" data-title="算法远征">
         <div class="expedition-head">
-          <div><span class="eyebrow">LEATHER ALGORITHM ATLAS</span><h1 id="trainingWorldTitle">展开你的算法远征图册。</h1><p id="trainingWorldOwnerNote">公开提交会化为地图上的足迹；算法判断会同时显示证据量和置信度。</p></div>
+          <div><span class="eyebrow">训练分析</span><h1 id="trainingWorldTitle">查看算法训练进度。</h1><p id="trainingWorldOwnerNote">根据公开提交生成能力地图、建议和统计。</p></div>
           <div class="expedition-head-actions"><button class="btn ghost" id="trainingShareBtn" type="button">复制分享链接</button><button class="btn primary" id="trainingRefreshBtn" type="button">同步远征记录</button></div>
         </div>
-        <div class="training-locked hidden" id="trainingLocked"><span>♙</span><h2>这位探险家隐藏了地图</h2><p>隐私设置阻止了算法画像的公开读取。</p></div>
+        <div class="training-locked hidden" id="trainingLocked"><span>♙</span><h2>训练地图未公开</h2><p>该用户已关闭公开访问。</p></div>
         <div id="trainingDashboard">
           <section class="game-map-shell" id="trainingGameShell" aria-label="可交互算法远征地图">
             <div class="game-map-loading" id="trainingGameLoading"><span></span><b>正在绘制七域远征地图</b><small>装载地貌、据点与真实训练进度……</small></div>
@@ -270,7 +271,7 @@
             </aside>
             <aside class="game-region-drawer guardian-drawer" id="trainingGuardianDrawer" aria-live="polite" aria-hidden="true">
               <button type="button" class="game-drawer-close" id="trainingGuardianClose" aria-label="关闭守门人挑战"><i data-lucide="x"></i></button>
-              <span class="eyebrow">OPTIONAL GUARDIAN</span><h2 id="trainingGuardianTitle">守门人挑战</h2>
+              <span class="eyebrow">可选挑战</span><h2 id="trainingGuardianTitle">守门人挑战</h2>
               <p id="trainingGuardianStatus">地图制霸后会出现一项可靠的综合挑战，不影响主线解锁。</p>
               <div class="game-drawer-quest" id="trainingGuardianQuest"><small>综合挑战</small><h3 id="trainingGuardianProblem">挑战筹备中</h3><p id="trainingGuardianReason">可靠题目不足时不会生成虚假挑战。</p><div><a class="btn primary small hidden" id="trainingGuardianLink" target="_blank" rel="noopener noreferrer">前往挑战</a><button class="text-btn hidden" id="trainingGuardianReroll" type="button">更换挑战</button></div></div>
             </aside>
@@ -278,17 +279,17 @@
           </section>
           <section class="expedition-hero" id="expeditionHero">
             <div class="expedition-avatar"><span id="expeditionCompass">⌁</span><small>手感温度</small><b id="trainingFreshness">0°</b></div>
-            <div class="expedition-copy"><span class="eyebrow">EXPLORER STATUS</span><h2 id="trainingCurrentMap">等待第一份远征记录</h2><p id="trainingDataCaption">绑定竞赛平台后，系统会安全地在服务端读取公开提交元数据。</p><div class="source-pills" id="trainingSourcePills"></div></div>
+            <div class="expedition-copy"><span class="eyebrow">训练状态</span><h2 id="trainingCurrentMap">暂无训练记录</h2><p id="trainingDataCaption">绑定竞赛平台后读取公开提交数据。</p><div class="source-pills" id="trainingSourcePills"></div></div>
             <div class="expedition-metrics"><span><b id="trainingSolved">0</b>独立 AC</span><span><b id="trainingActiveDays">0</b>活跃天</span><span><b id="trainingMapsUnlocked">1</b>地图</span><span><b id="trainingCoverage">0%</b>分类覆盖</span></div>
           </section>
 
-          <section class="atlas-panel ability-estimate-panel"><div class="training-section-head"><div><span class="eyebrow">ABILITY ESTIMATE</span><h2>高难过题能力估计</h2></div><b id="trainingAbilityDirect">尚未触发能力直达</b></div><div class="ability-estimate-grid"><span><b id="trainingAbilityAverage">待计算</b>高难题均值</span><span><b id="trainingAbilitySample">0 / 0 道</b>样本 / 有难度 AC</span><span><b id="trainingAbilityMaximum">—</b>最高难度</span><span><b id="trainingAbilityRecent">—</b>近 90 天均值</span></div><p id="trainingAbilityNote">至少需要 5 道有标准难度的独立 AC 才能评估地图直达。</p></section>
+          <section class="atlas-panel ability-estimate-panel"><div class="training-section-head"><div><span class="eyebrow">能力估计</span><h2>高难题表现</h2></div><b id="trainingAbilityDirect">样本不足</b></div><div class="ability-estimate-grid"><span><b id="trainingAbilityAverage">待计算</b>高难题均值</span><span><b id="trainingAbilitySample">0 / 0 道</b>样本 / 有难度 AC</span><span><b id="trainingAbilityMaximum">—</b>最高难度</span><span><b id="trainingAbilityRecent">—</b>近 90 天均值</span></div><p id="trainingAbilityNote">至少需要 5 道有标准难度的独立 AC。</p></section>
 
-          <section class="atlas-panel legacy-atlas"><div class="training-section-head"><div><span class="eyebrow">WORLD MAPS</span><h2>七域算法地图</h2></div><p>核心区域全部达到 100%，或高难过题均值达标后，地图永久开放。</p></div><div class="map-trail" id="trainingMapTrail" role="list"></div></section>
+          <section class="atlas-panel legacy-atlas"><div class="training-section-head"><div><span class="eyebrow">能力地图</span><h2>七域进度</h2></div><p>完成核心区域或达到高难题标准后解锁地图。</p></div><div class="map-trail" id="trainingMapTrail" role="list"></div></section>
 
           <div class="training-main-grid legacy-atlas">
             <section class="atlas-panel region-panel"><div class="training-section-head"><div><span class="eyebrow">ACTIVE MAP</span><h2 id="trainingActiveMapTitle">启程平原</h2></div><span class="model-badge" id="trainingModelBadge">模型 v1</span></div><div class="map-region-grid" id="trainingRegionGrid"></div></section>
-            <aside class="atlas-panel recommendation-panel"><div class="training-section-head"><div><span class="eyebrow">TODAY'S QUEST</span><h2>今日远征</h2></div><button class="text-btn" id="trainingRerollBtn" type="button">换一批</button></div><div id="trainingRecommendationList" class="recommendation-list"></div></aside>
+             <aside class="atlas-panel recommendation-panel"><div class="training-section-head"><div><span class="eyebrow">今日建议</span><h2>推荐训练</h2></div><button class="text-btn" id="trainingRerollBtn" type="button">换一批</button></div><div id="trainingRecommendationList" class="recommendation-list"></div></aside>
           </div>
 
           <section class="atlas-panel heatmap-panel"><div class="training-section-head"><div><span class="eyebrow">ACTIVITY</span><h2>做题热力图</h2></div><div class="heatmap-filters"><select id="trainingHeatmapRange" aria-label="热力图时间范围"><option value="year">最近一年</option><option value="calendar">本自然年</option><option value="all">全部时间</option></select><select id="trainingHeatmapPlatform" aria-label="热力图平台"><option value="">全部平台</option><option value="codeforces">Codeforces</option><option value="atcoder">AtCoder</option></select></div></div><div class="training-heatmap-scroll"><div class="training-heatmap" id="trainingHeatmap" role="grid" aria-label="每日做题热力图"></div></div><div class="heatmap-detail" id="trainingHeatmapDetail">选择一个日期查看 AC、尝试数与平台分布。</div></section>
@@ -309,7 +310,7 @@
 
       <section class="page" id="page-blogs" data-title="我的博客">
         <div class="workspace-head blog-head">
-          <div><span class="eyebrow">MY WRITING DESK</span><h1>把解题过程，写成自己的知识库。</h1><p>使用 Markdown 写作，并用 <code>$...$</code> 或 <code>$$...$$</code> 插入 LaTeX 公式。</p></div>
+          <div><span class="eyebrow">我的博客</span><h1>记录题解与训练总结。</h1><p>支持 Markdown 和 LaTeX 公式。</p></div>
           <button class="btn primary" id="newBlogBtn">＋ 新建博客</button>
         </div>
         <div class="local-public-note"><span>i</span><p><b>云端账号版：</b>私有文章仅作者和管理员可读；公开文章会进入所有访客可见的文章广场。发布和修改都由数据库 RLS 校验作者身份。</p></div>
@@ -345,13 +346,13 @@
       </section>
 
       <section class="page" id="page-favorites" data-title="我的收藏">
-        <div class="workspace-head"><div><span class="eyebrow">MY COLLECTIONS</span><h1>把值得重读的文章收好。</h1><p>建立多个收藏夹，随时移动或取消收藏。</p></div><button class="btn primary" id="newFavoriteFolderBtn" type="button">＋ 新建收藏夹</button></div>
+        <div class="workspace-head"><div><span class="eyebrow">我的收藏</span><h1>管理收藏文章。</h1><p>可创建收藏夹并移动文章。</p></div><button class="btn primary" id="newFavoriteFolderBtn" type="button">＋ 新建收藏夹</button></div>
         <div class="favorite-layout"><aside id="favoriteFolderList" class="favorite-folder-list"></aside><section><div class="favorite-head"><h2 id="favoriteFolderTitle">默认收藏夹</h2><span id="favoritePostCount">0 篇</span></div><div id="favoritePostList" class="square-grid"></div></section></div>
       </section>
 
       <section class="page" id="page-square" data-title="文章广场">
         <div class="workspace-head square-head">
-          <div><span class="eyebrow">PUBLIC ARTICLE SQUARE</span><h1>分享思路，也欢迎严谨的讨论。</h1><p>这里仅展示设为公开的博客。评论前会进行严格的前端敏感内容检查。</p></div>
+          <div><span class="eyebrow">文章广场</span><h1>阅读公开文章。</h1><p>浏览题解、训练总结和算法笔记。</p></div>
           <a class="btn primary" href="#blog-editor/new">写一篇文章</a>
         </div>
         <div class="square-toolbar">
@@ -363,7 +364,7 @@
       </section>
 
       <section class="page" id="page-discussion" data-title="讨论区">
-        <div class="workspace-head discussion-head"><div><span class="eyebrow">LEATHER DISCUSSIONS</span><h1>一起讨论，也认真回答。</h1><p>灌水区轻松交流，学术区讨论算法与竞赛，站务区反馈网站问题。输入 <code>@用户ID</code> 或点击回复即可通知对方。</p></div></div>
+        <div class="workspace-head discussion-head"><div><span class="eyebrow">讨论区</span><h1>提问、交流、反馈。</h1><p>选择分区发表内容，使用 <code>@用户ID</code> 提及对方。</p></div></div>
         <div class="discussion-tabs" id="discussionTabs"><button class="active" data-kind="" type="button">全部</button><button data-kind="water" type="button">灌水区</button><button data-kind="academic" type="button">学术区</button><button data-kind="site" type="button">站务区</button></div>
         <div class="discussion-layout">
           <aside class="discussion-compose">
@@ -371,8 +372,8 @@
               <label>分区<select id="stationCommentType"><option value="water">灌水区</option><option value="academic">学术区</option><option value="site">站务区</option></select></label>
               <input id="stationCommentAuthor" maxlength="30" placeholder="登录后自动使用账号名称" readonly>
               <div class="discussion-reply-target hidden" id="discussionReplyTarget"></div>
-              <textarea id="stationCommentContent" maxlength="1000" placeholder="发表讨论；使用 @用户ID 提及别人……" required></textarea>
-              <div><small>内容会经过前端提示和服务端严格审核。</small><button class="btn primary small" type="submit">发表讨论</button></div>
+              <textarea id="stationCommentContent" maxlength="1000" placeholder="输入讨论内容，可使用 @用户ID" required></textarea>
+              <div><small>内容提交后会进行审核。</small><button class="btn primary small" type="submit">发表讨论</button></div>
             </form>
           </aside>
           <div id="stationCommentList" class="discussion-list"></div>
@@ -386,7 +387,7 @@
 
       <section class="page" id="page-account" data-title="个人中心">
         <div id="authGuestPanel" class="account-gate">
-          <div class="account-gate-copy"><span class="eyebrow">LEATHER ACCOUNT</span><h1>登录后，让训练记录真正属于你。</h1><p>邮箱密码由 Supabase Auth 安全管理，也可以使用 GitHub 授权。访客仍可阅读公开文章和排行榜。</p><ul><li>模板、计划和私有文章按账号隔离</li><li>作者权限由数据库 RLS 强制校验</li><li>密码不会写入 Leather 数据表</li></ul></div>
+          <div class="account-gate-copy"><span class="eyebrow">账号</span><h1>登录 Leather</h1><p>登录后可同步模板、计划和文章，也可使用 GitHub 授权。</p><ul><li>私有数据按账号隔离</li><li>权限由服务端校验</li><li>密码由 Supabase Auth 管理</li></ul></div>
           <div class="auth-card">
             <div class="auth-tabs"><button class="active" type="button" data-auth-tab="login">登录</button><button type="button" data-auth-tab="signup">注册</button></div>
             <form id="emailAuthForm">
@@ -404,12 +405,12 @@
             <div id="authAlternativeActions">
               <button class="btn github-auth wide" id="githubAuthBtn" type="button"><span>GitHub</span> 使用 GitHub 授权</button>
               <button class="text-btn auth-reset" id="resetPasswordBtn" type="button">忘记密码？发送重置邮件</button>
-              <small>注册即表示同意遵守内容规范。违规内容会由服务端自动删除并可能触发封禁。</small>
+              <small>注册即表示同意内容规范。</small>
             </div>
           </div>
         </div>
         <div id="accountProfilePanel" class="hidden">
-          <div class="workspace-head"><div><span class="eyebrow">MY LEATHER HOME</span><h1>我的主页</h1><p>从这里进入公开主页、算法远征和全部账号设置。</p></div><a class="btn primary" href="#settings">打开设置</a></div>
+          <div class="workspace-head"><div><span class="eyebrow">账号主页</span><h1>我的主页</h1><p>查看训练概况和常用入口。</p></div><a class="btn primary" href="#settings">打开设置</a></div>
           <div class="account-home-grid"><section class="settings-card profile-level-card"><h2>当前等级</h2><div id="accountLevelSummary"></div><div class="account-home-actions"><a class="btn ghost small" id="myPublicProfileBtn" href="#profile">查看公开主页</a><a class="btn ghost small" href="#training-world">进入算法远征</a></div></section><section class="settings-card account-training-card"><span class="eyebrow">ALGORITHM EXPEDITION</span><h2>远征摘要</h2><div id="accountTrainingSummary"><p>正在读取训练地图……</p></div></section><section class="settings-card"><span class="eyebrow">QUICK ACCESS</span><h2>常用入口</h2><div class="account-quick-links"><a href="#roadmap">任务导图 <span>→</span></a><a href="#blogs">我的博客 <span>→</span></a><a href="#favorites">我的收藏 <span>→</span></a><a href="#settings">隐私与账号 <span>→</span></a></div></section></div>
         </div>
       </section>
@@ -417,9 +418,9 @@
       <dialog id="githubPasswordDialog" class="account-password-dialog" aria-labelledby="githubPasswordTitle">
         <form id="githubPasswordPromptForm" method="dialog">
           <button class="dialog-close" id="dismissGithubPasswordBtn" type="button" aria-label="稍后设置密码">×</button>
-          <span class="eyebrow">ACCOUNT RECOVERY</span>
-          <h2 id="githubPasswordTitle">为 GitHub 账号设置登录密码</h2>
-          <p>已绑定 GitHub 验证邮箱 <b id="githubBoundEmail"></b>。设置密码后，也可以直接使用该邮箱登录。</p>
+          <span class="eyebrow">登录方式</span>
+          <h2 id="githubPasswordTitle">设置邮箱密码</h2>
+          <p>当前邮箱：<b id="githubBoundEmail"></b>。设置后可使用邮箱登录。</p>
           <label>新密码<input id="githubPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="至少 8 位"></label>
           <label>确认密码<input id="githubPasswordConfirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required placeholder="再次输入密码"></label>
           <p class="form-error" id="githubPasswordError" role="alert"></p>
@@ -429,7 +430,7 @@
       </dialog>
 
       <section class="page" id="page-settings" data-title="设置">
-        <div class="workspace-head"><div><span class="eyebrow">PROFILE & PRIVACY</span><h1>资料、安全与远征设置</h1><p>管理公开资料、竞赛平台绑定、隐私和账号安全。</p></div><button class="btn ghost" id="signOutBtn">退出登录</button></div>
+        <div class="workspace-head"><div><span class="eyebrow">账号设置</span><h1>资料与隐私</h1><p>管理公开资料、平台绑定和账号安全。</p></div><button class="btn ghost" id="signOutBtn">退出登录</button></div>
         <div class="settings-layout-wide">
           <form id="profileForm" class="settings-card">
             <h2>公开资料</h2>
@@ -448,7 +449,7 @@
       </section>
 
       <section class="page" id="page-checkin" data-title="每日签到">
-        <div class="workspace-head checkin-head"><div><span class="eyebrow">DAILY LUCKY CHECK-IN</span><h1>今天，会抽到怎样的数字？</h1><p>每天仅可签到一次。服务端独立生成 10 个安全随机六位数，展示评级最高的一个。</p></div><a class="btn ghost" href="#leaderboard">查看排行榜</a></div>
+        <div class="workspace-head checkin-head"><div><span class="eyebrow">每日签到</span><h1>抽取今日数字。</h1><p>每天可签到一次，展示十次抽取中的最高评级。</p></div><a class="btn ghost" href="#leaderboard">查看排行榜</a></div>
         <div class="checkin-layout">
           <section class="rng-card"><div class="rng-date" id="checkinDate">今日签到</div><div class="rng-number rarity-color-common" id="checkinNumber">------</div><div class="rarity-badge common" id="checkinRarity">等待抽取</div><p id="checkinMessage">点击按钮完成十次独立抽取。</p><button class="btn primary wide" id="dailyCheckinBtn">抽取幸运数字并签到</button></section>
           <section class="rarity-rules"><span class="eyebrow">RARITY RULES</span><h2>稀有度规则</h2><div class="rarity-rule-list"><article class="chromatic"><b>炫彩</b><span>精确抽中 111101</span></article><article class="legendary"><b>传说</b><span>六位相同、完整正序或倒序</span></article><article class="epic"><b>史诗</b><span>回文、两组三位相同、四位以上相同</span></article><article class="rare"><b>稀有</b><span>刻子、三组对子</span></article><article class="uncommon"><b>少见</b><span>对子、三位顺子</span></article><article class="common"><b>普通</b><span>没有命中特殊数字形态</span></article></div><p>每天十次独立抽取并展示最高评级；稀有度不额外增加活跃积分。</p></section>
@@ -457,7 +458,7 @@
       </section>
 
       <section class="page" id="page-leaderboard" data-title="排行榜">
-        <div class="workspace-head"><div><span class="eyebrow">LEATHER RANKING</span><h1>活跃与幸运，都留下记录。</h1><p>活跃榜按等级分排序；欧皇榜展示本周或历史最佳数字，同等级按更早达成者优先。</p></div></div>
+        <div class="workspace-head"><div><span class="eyebrow">排行榜</span><h1>查看活跃与签到排名。</h1><p>支持活跃榜、本周幸运榜和历史幸运榜。</p></div></div>
         <div class="ranking-tabs" id="rankingTabs"><button class="active" data-ranking="activity" type="button">活跃度排名</button><button data-ranking="luck" type="button">欧皇排名</button></div>
         <div class="leaderboard-toolbar"><div class="search-box" id="activitySearchBox">⌕<input id="userSearch" maxlength="30" placeholder="搜索名字或 @ID"></div><div class="luck-period-tabs hidden" id="luckPeriodTabs"><button class="active" data-period="week" type="button">本周榜</button><button data-period="history" type="button">历史榜</button></div><span id="leaderboardCaption">分数实时计算</span></div>
         <div id="leaderboardList" class="leaderboard-list"></div>
@@ -469,7 +470,7 @@
       </section>
 
       <section class="page" id="page-admin" data-title="管理后台">
-        <div class="workspace-head admin-head"><div><span class="eyebrow">MODERATION CONSOLE</span><h1>管理与审计</h1><p>管理员操作受数据库权限约束；管理员不能操作站长，只有站长可以授权、解封或解除管理员。</p></div><span class="staff-badge" id="adminRoleBadge">管理员</span></div>
+        <div class="workspace-head admin-head"><div><span class="eyebrow">管理后台</span><h1>管理与审计</h1><p>处理用户、内容、审核记录和服务状态。</p></div><span class="staff-badge" id="adminRoleBadge">管理员</span></div>
         <div id="adminDenied" class="private-article-note hidden">你没有访问管理后台的权限。</div>
         <div id="adminConsole" class="admin-console hidden">
           <section class="admin-card"><div class="admin-card-head"><div><h2>用户管理</h2><p>搜索正常账号、封禁以及站长专属的管理员授权。</p></div><div class="search-box">⌕<input id="adminUserSearch" placeholder="搜索名字或 ID"></div></div><div id="adminUserList" class="admin-list"></div></section>
