@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import assert from "node:assert/strict";
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const html = read("index.html"), app = read("app.js"), training = read("training-world.js"), cloud = read("cloud.js"), client = read("supabase.js");
+const html = read("index.html"), app = read("app.js"), training = read("training-world.js"), cloud = read("cloud.js"), client = read("supabase.js"), supabaseConfig = read("supabase/config.toml");
 const sql = read("supabase/migrations/202607130001_leather.sql") + "\n" + read("supabase/migrations/202607140002_discussions_lucky_draw.sql") + "\n" + read("supabase/migrations/202607150003_social_achievements_rankings.sql") + "\n" + read("supabase/migrations/202607150004_training_world_schema.sql") + "\n" + read("supabase/migrations/202607150005_training_world_logic.sql") + "\n" + read("supabase/migrations/202607150006_training_world_scheduler.sql") + "\n" + read("supabase/migrations/202607150007_training_catalog_schedule.sql") + "\n" + read("supabase/migrations/202607150008_training_privacy_hardening.sql") + "\n" + read("supabase/migrations/202607150009_training_worker_token.sql") + "\n" + read("supabase/migrations/202607160010_phase2_security_frames_luogu.sql") + "\n" + read("supabase/migrations/202607160011_phase2_regions_ability_unlocks.sql") + "\n" + read("supabase/migrations/202607160012_phase2_monthly_learning_reports.sql") + "\n" + read("supabase/migrations/202607160013_training_game_map.sql") + "\n" + read("supabase/migrations/202607160014_training_game_map_hardening.sql") + "\n" + read("supabase/migrations/202607170015_activity_score_floor.sql"), ignore = read(".gitignore"), workflow = read(".github/workflows/deploy.yml");
 const pkg = JSON.parse(read("package.json"));
 
@@ -20,8 +20,10 @@ assert.match(workflow, /VITE_SUPABASE_ANON_KEY: \$\{\{ secrets\.VITE_SUPABASE_AN
 assert.match(workflow, /VITE_TURNSTILE_SITE_KEY:[^\n]+vars\.VITE_TURNSTILE_SITE_KEY/);
 assert.match(workflow, /configure-pages@v5[\s\S]*enablement:\s*true/, "Pages must recover after repository visibility changes");
 assert.match(client, /VITE_TURNSTILE_SITE_KEY/); assert.match(cloud, /captchaToken/); assert.match(app, /turnstile\.render/);
-assert.match(cloud, /identities\.length === 0/); assert.match(cloud, /verifyOtp\(\{ email, token:[\s\S]*type: "signup"/);
-assert.match(app, /signupVerificationCode/); assert.match(app, /githubIdentityNeedsPassword/); assert.match(cloud, /leather_password_set: true/);
+assert.match(cloud, /identities\.length === 0/); assert.match(cloud, /if \(!data\?\.session\)/);
+assert.match(supabaseConfig, /\[auth\.email\][\s\S]*enable_confirmations\s*=\s*false/);
+assert(!/signupVerification|verifySignupCode|resendSignupCode/.test(app + cloud + html), "Email OTP signup flow must stay disabled");
+assert.match(app, /请输入合法的邮箱地址/); assert.match(app, /githubIdentityNeedsPassword/); assert.match(cloud, /leather_password_set: true/);
 assert(!/TURNSTILE_SECRET/i.test(client + cloud + app + html), "Turnstile Secret must never enter frontend source");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(v => v[1]);

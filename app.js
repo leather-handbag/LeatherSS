@@ -1098,8 +1098,6 @@ setInterval(() => { if (api.cloud.user) refreshNotifications(); }, 60000);
 // Supabase account, profile, check-in, ranking and moderation UI
 let authMode = "login", avatarFile = null, leaderboardTimer = 0, adminUsersCache = [];
 let authCaptchaToken = "", authCaptchaWidget = null;
-const pendingSignupStorageKey = "leather-pending-signup-email-v1";
-let pendingSignupEmail = sessionStorage.getItem(pendingSignupStorageKey) || "";
 const hasWriteAccess = () => !!(api.cloud.user && api.cloud.profile && !api.cloud.profile.banned_at);
 const isStaff = () => ["admin", "owner"].includes(api.cloud.profile?.role);
 const chinaDateText = value => new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit" }).format(value ? new Date(`${value}T00:00:00+08:00`) : new Date());
@@ -1240,20 +1238,6 @@ function renderAccount() {
   trainingWorld.refreshAccountSummary();
 }
 
-function showSignupVerification(email = "") {
-  pendingSignupEmail = String(email || "").trim();
-  if (pendingSignupEmail) sessionStorage.setItem(pendingSignupStorageKey, pendingSignupEmail);
-  else sessionStorage.removeItem(pendingSignupStorageKey);
-  const active = !!pendingSignupEmail;
-  $("#authGuestPanel").querySelector(".auth-tabs").classList.toggle("hidden", active);
-  $("#emailAuthForm").classList.toggle("hidden", active);
-  $("#authAlternativeActions").classList.toggle("hidden", active);
-  $("#signupVerificationForm").classList.toggle("hidden", !active);
-  $("#signupVerificationEmail").textContent = pendingSignupEmail;
-  $("#signupVerificationError").textContent = "";
-  if (active) setTimeout(() => $("#signupVerificationCode").focus(), 0);
-}
-
 function githubIdentityNeedsPassword(user) {
   if (!user || user.user_metadata?.leather_password_set === true) return false;
   const providers = new Set([...(user.identities || []).map(item => item?.provider), ...(user.app_metadata?.providers || [])]);
@@ -1277,7 +1261,6 @@ function maybePromptGithubPassword() {
 }
 
 $$('[data-auth-tab]').forEach(button => button.onclick = () => {
-  showSignupVerification("");
   authMode = button.dataset.authTab; $$('[data-auth-tab]').forEach(v => v.classList.toggle("active", v === button));
   $("#authConfirmLabel").classList.toggle("hidden", authMode !== "signup"); $("#authPasswordConfirm").required = authMode === "signup";
   $("#emailAuthSubmit").textContent = authMode === "signup" ? "创建账号" : "登录"; $("#authError").textContent = "";
@@ -1285,28 +1268,14 @@ $$('[data-auth-tab]').forEach(button => button.onclick = () => {
 $("#emailAuthForm").onsubmit = async e => {
   e.preventDefault(); if (!api.cloud.configured) { $("#authError").textContent = "请先配置 Supabase 环境变量"; return; }
   const email = $("#authEmail").value.trim(), password = $("#authPassword").value; $("#authError").textContent = "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("#authError").textContent = "请输入合法的邮箱地址"; return; }
   if (password.length < 8) { $("#authError").textContent = "密码至少 8 位"; return; }
   if (authMode === "signup" && password !== $("#authPasswordConfirm").value) { $("#authError").textContent = "两次密码不一致"; return; }
   let usedCaptcha = false; $("#emailAuthSubmit").disabled = true;
-  try { const captchaToken = requireAuthCaptcha(); usedCaptcha = !!captchaToken; if (usedCaptcha) setAuthCaptchaStatus("安全验证已通过，正在提交……", "ready"); if (authMode === "signup") { const data = await api.emailSignup(email, password, captchaToken); if (data.session) { showSignupVerification(""); toast("注册并登录成功"); } else { showSignupVerification(email); toast("验证码已发送，请查看邮箱"); } } else await api.emailLogin(email, password, captchaToken); }
+  try { const captchaToken = requireAuthCaptcha(); usedCaptcha = !!captchaToken; if (usedCaptcha) setAuthCaptchaStatus("安全验证已通过，正在提交……", "ready"); if (authMode === "signup") { await api.emailSignup(email, password, captchaToken); toast("注册并登录成功"); } else await api.emailLogin(email, password, captchaToken); }
   catch (error) { $("#authError").textContent = error.message; if (usedCaptcha) consumeAuthCaptcha(`${error.message}。${authMode === "signup" ? "创建账号没有完成" : "登录没有完成"}，请点击重新验证后再试`); }
   finally { $("#emailAuthSubmit").disabled = false; }
 };
-$("#signupVerificationForm").onsubmit = async e => {
-  e.preventDefault(); const code = $("#signupVerificationCode").value.trim(); $("#signupVerificationError").textContent = "";
-  if (!/^\d{6,8}$/.test(code)) { $("#signupVerificationError").textContent = "请输入邮件中的验证码"; return; }
-  $("#verifySignupCodeBtn").disabled = true;
-  try { await api.verifySignupCode(pendingSignupEmail, code); showSignupVerification(""); toast("邮箱验证成功，已登录"); }
-  catch (error) { $("#signupVerificationError").textContent = error.message; }
-  finally { $("#verifySignupCodeBtn").disabled = false; }
-};
-$("#resendSignupCodeBtn").onclick = async () => {
-  const button = $("#resendSignupCodeBtn"); button.disabled = true; $("#signupVerificationError").textContent = "";
-  try { await api.resendSignupCode(pendingSignupEmail); toast("新的验证码已发送"); }
-  catch (error) { $("#signupVerificationError").textContent = error.message; }
-  finally { setTimeout(() => { button.disabled = false; }, 60000); }
-};
-$("#backToSignupBtn").onclick = () => { showSignupVerification(""); authMode = "signup"; $$('[data-auth-tab]').forEach(v => v.classList.toggle("active", v.dataset.authTab === "signup")); $("#authConfirmLabel").classList.remove("hidden"); $("#authPasswordConfirm").required = true; $("#emailAuthSubmit").textContent = "创建账号"; resetAuthCaptcha(); };
 $("#authCaptchaRetryBtn").onclick = resetAuthCaptcha;
 $("#githubAuthBtn").onclick = async () => { if (!api.cloud.configured) { toast("请先配置 Supabase", "error"); return; } try { await api.githubLogin(); } catch (error) { toast(error.message, "error"); } };
 $("#resetPasswordBtn").onclick = async () => { const email = $("#authEmail").value.trim(); if (!email) { $("#authError").textContent = "请先填写邮箱"; return; } let usedCaptcha = false; try { const captchaToken = requireAuthCaptcha(); usedCaptcha = !!captchaToken; await api.sendPasswordReset(email, captchaToken); toast("密码重置邮件已发送"); } catch (error) { $("#authError").textContent = error.message; } finally { if (usedCaptcha) resetAuthCaptcha(); } };
@@ -1337,7 +1306,6 @@ $("#githubPasswordPromptForm").onsubmit = async e => {
 };
 $("#dismissGithubPasswordBtn").onclick = () => closeGithubPasswordPrompt(true);
 $("#laterGithubPasswordBtn").onclick = () => closeGithubPasswordPrompt(true);
-showSignupVerification(pendingSignupEmail);
 $("#blogSettingsForm").onsubmit = async e => {
   e.preventDefault(); const enabled = $("#blogAutosaveEnabled").checked;
   try { blogStore.autosaveEnabled = api.cloud.configured ? await api.setBlogAutosaveMinutes(enabled) : enabled; if (!api.cloud.configured) localStorage.setItem("leather-blog-autosave-enabled-v1", String(enabled)); startBlogAutosave(); toast(enabled ? "已开启博客自动保存：每 30 分钟" : "已关闭博客自动保存"); }
@@ -1496,7 +1464,6 @@ $("#adminContentType").onchange = renderAdminContent; $("#refreshAdminBtn").oncl
 
 async function onCloudAuthChange(event) {
   if (api.cloud.user) {
-    showSignupVerification("");
     try { blogStore.autosaveEnabled = await api.fetchBlogAutosaveMinutes(); } catch { blogStore.autosaveEnabled = true; }
     try { await loadFavoriteFolders(); } catch { blogStore.folders=[]; }
   } else { blogStore.notifications = []; blogStore.folders=[]; blogStore.selectedFolder=""; closeGithubPasswordPrompt(false); }

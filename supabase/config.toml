@@ -1,5 +1,9 @@
 project_id = "leather"
 
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
 [functions.training-bind]
 verify_jwt = false
 

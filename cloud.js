@@ -48,12 +48,9 @@ export async function emailSignup(email, password, captchaToken) {
   }
   fail(error);
   if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error("这个邮箱已经注册");
+  if (!data?.session) throw new Error("账号已创建，但 Supabase 仍要求验证邮箱。请关闭 Auth 的 Confirm email 后重试");
   return data;
 }
-export async function verifySignupCode(email, token) {
-  const { data, error } = await supabase.auth.verifyOtp({ email, token: String(token || "").trim(), type: "signup" }); fail(error); return data;
-}
-export async function resendSignupCode(email, captchaToken) { const { data, error } = await supabase.auth.resend({ type: "signup", email, options: { emailRedirectTo: redirectUrl(), captchaToken } }); fail(error); return data; }
 export async function githubLogin() {
   const { error } = await supabase.auth.signInWithOAuth({ provider: "github", options: { redirectTo: redirectUrl(), scopes: "read:user user:email" } }); fail(error);
 }

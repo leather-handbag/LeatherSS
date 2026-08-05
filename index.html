@@ -401,15 +401,6 @@
               <p class="form-error" id="authError" role="alert"></p>
               <button class="btn primary wide" id="emailAuthSubmit" type="submit">登录</button>
             </form>
-            <form id="signupVerificationForm" class="auth-verification hidden">
-              <span class="auth-state-icon" aria-hidden="true">@</span>
-              <h2>输入邮箱验证码</h2>
-              <p>验证码已发送至 <b id="signupVerificationEmail"></b></p>
-              <label>6 位验证码<input id="signupVerificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" minlength="6" maxlength="8" pattern="[0-9]{6,8}" required placeholder="000000"></label>
-              <p class="form-error" id="signupVerificationError" role="alert"></p>
-              <button class="btn primary wide" id="verifySignupCodeBtn" type="submit">验证并登录</button>
-              <div class="auth-verification-actions"><button class="text-btn" id="resendSignupCodeBtn" type="button">重新发送</button><button class="text-btn" id="backToSignupBtn" type="button">返回修改邮箱</button></div>
-            </form>
             <div id="authAlternativeActions">
               <button class="btn github-auth wide" id="githubAuthBtn" type="button"><span>GitHub</span> 使用 GitHub 授权</button>
               <button class="text-btn auth-reset" id="resetPasswordBtn" type="button">忘记密码？发送重置邮件</button>
