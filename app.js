@@ -1,5 +1,6 @@
 import * as api from "./cloud.js";
 import { createTrainingWorld } from "./training-world.js";
+import { createLSSShell } from "./lss-shell.js";
 
 "use strict";
 
@@ -73,6 +74,14 @@ function enhanceShell() {
   }
 }
 enhanceShell();
+const lssShell = createLSSShell({ canvas: $("#lssSpaceCanvas"), root: document });
+lssShell.register(query => {
+  const items = [];
+  if (vault.data) for (const section of vault.data.sections || []) for (const page of section.pages || []) items.push({ label: page.title, hint: "模板", action: () => { vault.sid = section.id; vault.pid = page.id; location.hash = "vault"; renderVault(); } });
+  for (const blog of blogStore?.blogs || []) items.push({ label: blog.title, hint: "文章", hash: `#article/${encodeURIComponent(blog.id)}` });
+  for (const level of roadmap?.levels || []) for (const task of level.tasks || []) items.push({ label: task.title, hint: "任务", hash: "#roadmap" });
+  return items;
+});
 function route() {
   const path = location.hash.slice(1) || "home";
   const [name, id = ""] = path.split("/");
@@ -82,7 +91,11 @@ function route() {
   }
   if (page === "admin" && !["admin", "owner"].includes(api.cloud.profile?.role)) page = "account";
   $$(".page").forEach(el => el.classList.toggle("active", el.id === `page-${page}`));
-  $$(".main-nav a").forEach(el => el.classList.toggle("active", el.dataset.page === page || (page === "blog-editor" && el.dataset.page === "blogs") || (page === "article" && el.dataset.page === "square") || (page === "profile" && el.dataset.page === "leaderboard") || (page === "settings" && el.dataset.page === "account")));
+  $$(".main-nav a").forEach(el => {
+    const active = el.dataset.page === page || (page === "blog-editor" && el.dataset.page === "blogs") || (page === "article" && el.dataset.page === "square") || (page === "profile" && el.dataset.page === "leaderboard") || (page === "settings" && el.dataset.page === "account");
+    el.classList.toggle("active", active);
+    if (active) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+  });
   $("#pageTitle").textContent = titles[page];
   $("#sidebar").classList.remove("open");
   if ($("#sidebar").contains(document.activeElement)) document.activeElement.blur();
@@ -99,6 +112,7 @@ function route() {
   if (page === "leaderboard") renderLeaderboard();
   if (page === "profile") renderPublicProfile(decodeURIComponent(id));
   if (page === "admin") renderAdmin();
+  lssShell.setRoute(page);
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 window.addEventListener("hashchange", route);
@@ -557,12 +571,12 @@ function saveRoadmap(message = "") {
 }
 function renderRoadmap() {
   const board = $("#roadmapBoard");
-  board.innerHTML = roadmap.levels.length ? roadmap.levels.map((lv, i) => `<section class="roadmap-level" data-level="${lv.id}" style="--level-color:${lv.color}"><div class="level-label"><span class="level-no">LEVEL ${String(i + 1).padStart(2, "0")}</span><input value="${esc(lv.name)}" maxlength="30" aria-label="层级名称"><small>${esc(lv.note || (i === 0 ? "最高优先级" : "较低优先级"))}</small><div class="level-actions"><button data-action="up" title="上移">↑ 上移</button><button data-action="down" title="下移">↓ 下移</button><button data-action="delete" title="删除层级">删除</button></div></div><div class="task-lane" data-level="${lv.id}">${lv.tasks.map(t => `<article class="task-card ${t.done ? "done" : ""}" draggable="true" data-task="${t.id}"><div class="task-top"><button class="task-check" title="切换完成状态">${t.done ? "✓" : ""}</button><button class="task-menu" title="编辑任务">•••</button></div><h3>${esc(t.title)}</h3><p>${esc(t.desc || "暂无备注")}</p><footer><span>${esc(t.due || "未设时间")}</span><span>${t.done ? "已完成" : `优先级 ${i + 1}`}</span></footer></article>`).join("")}<button class="add-task-card" data-level="${lv.id}">＋ 添加任务</button></div></section>`).join("") : '<div class="empty-state" style="min-height:350px"><div>◎</div><h3>还没有任务层级</h3><p>添加第一层，开始规划训练。</p></div>';
+  board.innerHTML = roadmap.levels.length ? roadmap.levels.map((lv, i) => `<section class="roadmap-level" data-level="${lv.id}" style="--level-color:${lv.color}"><div class="level-label"><span class="level-no">LEVEL ${String(i + 1).padStart(2, "0")}</span><input value="${esc(lv.name)}" maxlength="30" aria-label="层级名称"><small>${esc(lv.note || (i === 0 ? "最高优先级" : "较低优先级"))}</small><div class="level-actions"><button data-action="up" title="上移">↑ 上移</button><button data-action="down" title="下移">↓ 下移</button><button data-action="delete" title="删除层级">删除</button></div></div><div class="task-lane" data-level="${lv.id}">${lv.tasks.map(t => `<article class="task-card ${t.done ? "done" : ""}" draggable="true" tabindex="0" role="button" aria-label="${esc(t.title)}" data-task="${t.id}"><div class="task-top"><button class="task-check" title="切换完成状态">${t.done ? "✓" : ""}</button><button class="task-menu" title="编辑任务">•••</button></div><h3>${esc(t.title)}</h3><p>${esc(t.desc || "暂无备注")}</p><footer><span>${esc(t.due || "未设时间")}</span><span>${t.done ? "已完成" : `优先级 ${i + 1}`}</span></footer></article>`).join("")}<button class="add-task-card" data-level="${lv.id}">＋ 添加任务</button></div></section>`).join("") : '<div class="empty-state" style="min-height:350px"><div>◎</div><h3>还没有任务层级</h3><p>添加第一层，开始规划训练。</p></div>';
   bindRoadmap(); updateRoadmapProgress();
 }
 function updateRoadmapProgress() {
   const tasks = roadmap.levels.flatMap(v => v.tasks), done = tasks.filter(v => v.done).length, p = tasks.length ? Math.round(done / tasks.length * 100) : 0;
-  $("#progressRing").style.setProperty("--p", p); $("#progressRing b").textContent = `${p}%`;
+  $("#progressRing").style.setProperty("--p", p); $("#progressRing").style.setProperty("--progress", `${p}%`); $("#progressRing b").textContent = `${p}%`;
 }
 function bindRoadmap() {
   $$(".roadmap-level").forEach(levelEl => {
@@ -579,6 +593,18 @@ function bindRoadmap() {
     card.ondragend = () => { roadmap.dragged = null; card.classList.remove("dragging"); $$(".task-lane").forEach(v => v.classList.remove("drag-over")); };
     card.ondragover = e => { e.preventDefault(); e.stopPropagation(); };
     card.ondrop = e => { e.preventDefault(); e.stopPropagation(); moveTask(roadmap.dragged, found.level.id, found.task.id); };
+    card.onkeydown = e => {
+      if (e.target.closest("button,input,textarea,select")) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); editTask(found.level.id, found.task.id); return; }
+      if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      e.preventDefault(); const cards = $$(".task-card"); const at = cards.indexOf(card);
+      if (e.key === "ArrowUp") cards[Math.max(0, at - 1)]?.focus();
+      if (e.key === "ArrowDown") cards[Math.min(cards.length - 1, at + 1)]?.focus();
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        const levelAt = roadmap.levels.findIndex(level => level.id === found.level.id), delta = e.key === "ArrowLeft" ? -1 : 1, target = roadmap.levels[levelAt + delta];
+        if (target) moveTask({ levelId: found.level.id, taskId: found.task.id }, target.id, null);
+      }
+    };
   });
   $$(".task-lane").forEach(lane => {
     lane.ondragover = e => { e.preventDefault(); lane.classList.add("drag-over"); };

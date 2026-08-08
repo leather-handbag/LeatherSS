@@ -4,16 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Leather：面向信息学竞赛生的代码模板库、在线对拍与分层任务导图。">
-  <meta name="theme-color" content="#f5f1e8">
+  <meta name="theme-color" content="#050811">
   <title>Leather · 竞赛代码工作台</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="training-world.css">
   <link rel="stylesheet" href="training-game-map.css">
   <link rel="stylesheet" href="readability.css">
+  <link rel="stylesheet" href="lss.css">
 </head>
 <body>
   <div class="app-shell">
+    <canvas class="lss-space-canvas" id="lssSpaceCanvas" aria-hidden="true"></canvas>
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#home" aria-label="Leather 首页">
         <span class="brand-mark">L</span>
@@ -46,6 +48,7 @@
         <div class="breadcrumb"><span>Leather</span><i>/</i><b id="pageTitle">首页</b></div>
         <div class="top-actions">
           <span class="save-state" id="saveState"><i></i>正在连接</span>
+          <button class="icon-btn lss-command-trigger" id="lssCommandButton" type="button" aria-label="命令搜索">⌘K</button>
           <div class="notification-wrap hidden" id="notificationWrap">
             <button class="notification-bell" id="notificationBell" type="button" aria-label="查看提及通知">♢<span class="hidden" id="notificationCount">0</span></button>
             <div class="notification-panel hidden" id="notificationPanel"><header><b>消息通知</b><button class="text-btn" id="markNotificationsRead" type="button">全部已读</button></header><nav class="notification-tabs" id="notificationTabs"><button class="active" data-notice="" type="button">全部</button><button data-notice="comments" type="button">评论回复</button><button data-notice="follow" type="button">关注</button><button data-notice="system" type="button">系统</button></nav><div id="notificationList"></div></div>
