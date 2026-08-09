@@ -34,10 +34,7 @@ test-results/
 Thumbs.db
 .vscode/
 .idea/
-# locks (optional)
-package-lock.json
-pnpm-lock.yaml
-yarn.lock
+# dependency lockfiles must stay committed so CI installs are reproducible
 # compiled / cache
 *.pyc
 # secrets / keys

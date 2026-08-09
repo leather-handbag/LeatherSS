@@ -99,14 +99,27 @@ lssShell.register(query => {
   for (const level of roadmap?.levels || []) for (const task of level.tasks || []) items.push({ label: task.title, hint: "任务", hash: "#roadmap" });
   return items;
 });
+function decodeRoutePart(value) {
+  try { return decodeURIComponent(value); }
+  catch { return value; }
+}
+function replaceRoute(page, id = "") {
+  const hash = `#${page}${id ? `/${encodeURIComponent(id)}` : ""}`;
+  if (location.hash !== hash) history.replaceState(null, "", hash);
+}
+function normalizeStressOutput(value) {
+  return String(value).replace(/\r\n?/g, "\n").split("\n").map(line => line.trimEnd()).join("\n").trimEnd();
+}
 function route() {
-  const path = location.hash.slice(1) || "home";
-  const [name, id = ""] = path.split("/");
+  const path = location.hash.replace(/^#\/?/, "") || "home";
+  const [rawName, ...rawId] = path.split("/");
+  const name = decodeRoutePart(rawName).trim().toLowerCase();
+  const id = decodeRoutePart(rawId.join("/"));
   let page = titles[name] ? name : "home";
   if (api.cloud.authReady && protectedPages.has(page) && !hasWriteAccess()) {
-    toast("请先登录后再使用此功能", "error"); page = "account";
+    toast("请先登录后再使用此功能", "error"); page = "account"; replaceRoute(page);
   }
-  if (page === "admin" && !["admin", "owner"].includes(api.cloud.profile?.role)) page = "account";
+  if (page === "admin" && !["admin", "owner"].includes(api.cloud.profile?.role)) { page = "account"; replaceRoute(page); }
   $$(".page").forEach(el => el.classList.toggle("active", el.id === `page-${page}`));
   $$(".main-nav a").forEach(el => {
     const active = el.dataset.page === page || (page === "blog-editor" && el.dataset.page === "blogs") || (page === "article" && el.dataset.page === "square") || (page === "profile" && el.dataset.page === "leaderboard") || (page === "settings" && el.dataset.page === "account");
@@ -117,17 +130,17 @@ function route() {
   $("#sidebar").classList.remove("open");
   if ($("#sidebar").contains(document.activeElement)) document.activeElement.blur();
   if (page === "blogs") renderMyBlogs();
-  if (page === "blog-editor") openBlogEditor(decodeURIComponent(id));
+  if (page === "blog-editor") openBlogEditor(id);
   if (page === "favorites") renderFavorites();
   if (page === "square") renderSquare();
   if (page === "discussion") renderStationComments();
-  if (page === "article") renderArticle(decodeURIComponent(id));
+  if (page === "article") renderArticle(id);
   if (page === "account") renderAccount();
   if (page === "settings") { renderAccount(); trainingWorld.renderSettings(); }
-  if (page === "training-world") trainingWorld.renderWorld(decodeURIComponent(id));
+  if (page === "training-world") trainingWorld.renderWorld(id);
   if (page === "checkin") renderCheckinPage();
   if (page === "leaderboard") renderLeaderboard();
-  if (page === "profile") renderPublicProfile(decodeURIComponent(id));
+  if (page === "profile") renderPublicProfile(id);
   if (page === "admin") renderAdmin();
   lssShell.setRoute(page);
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -547,9 +560,10 @@ function buildWorker(solution, brute, generator, count, seed) {
 let state=1;
 function setSeed(v){state=(Number(v)>>>0)||1}
 function rnd(l,r){state^=state<<13;state^=state>>>17;state^=state<<5;const u=state>>>0;return l+(u%(r-l+1))}
+const normalizeOutput=${normalizeStressOutput.toString()};
 function factory(code,name){try{return new Function('rnd',code+'\\n;if(typeof solve!=="undefined") return solve;if(typeof generate!=="undefined") return generate;')(rnd)}catch(e){postMessage({type:'error',stage:name,message:e.message,stack:e.stack});throw e}}
 (async()=>{let sol,br,gen;try{sol=factory(sc,'正解');br=factory(bc,'暴力');gen=factory(gc,'生成器')}catch(e){return}
-for(let i=0;i<cnt;i++){const sd=base+i;try{setSeed(sd);const input=String(await gen(sd));const actual=String(await sol(input)).trimEnd();const expected=String(await br(input)).trimEnd();if(actual!==expected){postMessage({type:'mismatch',caseNo:i+1,caseSeed:sd,input,actual,expected});return}}catch(e){postMessage({type:'error',stage:'第 '+(i+1)+' 组',message:e.message,stack:e.stack});return}if((i+1)%Math.max(1,Math.floor(cnt/100))===0)postMessage({type:'progress',done:i+1})}postMessage({type:'done'})})();`;
+for(let i=0;i<cnt;i++){const sd=base+i;try{setSeed(sd);const input=String(await gen(sd));const actual=normalizeOutput(await sol(input));const expected=normalizeOutput(await br(input));if(actual!==expected){postMessage({type:'mismatch',caseNo:i+1,caseSeed:sd,input,actual,expected});return}}catch(e){postMessage({type:'error',stage:'第 '+(i+1)+' 组',message:e.message,stack:e.stack});return}if((i+1)%Math.max(1,Math.floor(cnt/100))===0)postMessage({type:'progress',done:i+1})}postMessage({type:'done'})})();`;
 }
 function psQuoteBase64(text) {
   const bytes = new TextEncoder().encode(text); let bin = ""; bytes.forEach(v => bin += String.fromCharCode(v)); return btoa(bin);

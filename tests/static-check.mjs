@@ -25,6 +25,7 @@ const pkg = JSON.parse(read("package.json"));
 
 assert.equal(pkg.dependencies["@supabase/supabase-js"], "2.110.3", "Supabase SDK version missing");
 assert.match(ignore, /^\.env$/m); assert.match(ignore, /^\.env\.\*$/m); assert.match(ignore, /^!\.env\.example$/m);
+assert(!/^package-lock\.json$/m.test(ignore), "npm lockfile must not be ignored");
 if (existsSync(new URL("../.env", import.meta.url))) {
   const env = read(".env");
   assert.match(env, /^VITE_SUPABASE_URL=https:\/\/.+\.supabase\.co$/m);
@@ -35,6 +36,7 @@ assert(!/service_role/i.test(client + cloud + app + training), "Frontend source 
 assert.match(workflow, /VITE_SUPABASE_URL: \$\{\{ secrets\.VITE_SUPABASE_URL \}\}/);
 assert.match(workflow, /VITE_SUPABASE_ANON_KEY: \$\{\{ secrets\.VITE_SUPABASE_ANON_KEY \}\}/);
 assert.match(workflow, /VITE_TURNSTILE_SITE_KEY:[^\n]+vars\.VITE_TURNSTILE_SITE_KEY/);
+assert.match(workflow, /- run: npm test/, "Pages workflow must run the full regression suite");
 assert.match(workflow, /configure-pages@v5[\s\S]*enablement:\s*true/, "Pages must recover after repository visibility changes");
 assert.match(client, /VITE_TURNSTILE_SITE_KEY/); assert.match(cloud, /captchaToken/); assert.match(app, /turnstile\.render/);
 assert.match(cloud, /identities\.length === 0/); assert.match(cloud, /if \(!data\?\.session\)/);
@@ -42,6 +44,9 @@ assert.match(supabaseConfig, /\[auth\.email\][\s\S]*enable_confirmations\s*=\s*f
 assert(!/signupVerification|verifySignupCode|resendSignupCode/.test(app + cloud + html), "Email OTP signup flow must stay disabled");
 assert.match(app, /请输入合法的邮箱地址/); assert.match(app, /githubIdentityNeedsPassword/); assert.match(cloud, /leather_password_set: true/);
 assert(!/TURNSTILE_SECRET/i.test(client + cloud + app + html), "Turnstile Secret must never enter frontend source");
+assert.match(app, /replaceRoute\(page\)/, "Guarded routes must keep the URL and rendered page in sync");
+assert.match(app, /function normalizeStressOutput\(value\)/, "Stress comparison must normalize line endings and trailing spaces");
+assert.match(app, /const normalizeOutput=\$\{normalizeStressOutput\.toString\(\)\}/, "Worker must reuse the tested stress output normalizer");
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(v => v[1]);
 assert.equal(new Set(ids).size, ids.length, "Duplicate HTML id detected");

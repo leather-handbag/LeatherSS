@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node tests/static-check.mjs && node tests/training-check.mjs && vite build",
+    "check:syntax": "node --check app.js && node --check cloud.js && node --check supabase.js && node --check training-world.js && node --check lss-shell.js",
+    "test": "npm run check:syntax && node tests/static-check.mjs && node tests/behavior-check.mjs && node tests/training-check.mjs && vite build",
     "test:remote": "node tests/remote-check.mjs"
   },
   "dependencies": {
