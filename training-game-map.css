@@ -1,3 +1,20 @@
+/*
+ * Copyright (C) 2026 leather-handbag
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 .game-map-shell{--game-brass:#e9c879;--game-ink:#f8f1dc;position:relative;isolation:isolate;height:clamp(600px,72vh,820px);margin:0 0 24px;overflow:hidden;border:1px solid #685d43;border-radius:22px;background:#243c3e;box-shadow:0 30px 80px rgba(22,31,26,.28),inset 0 0 0 5px rgba(236,214,157,.08)}
 .game-map-shell:before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border:10px solid transparent;border-image:linear-gradient(135deg,#8e7448,#e1c47d,#635034) 1;opacity:.48}.game-map-shell:after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 45%,transparent 45%,rgba(9,15,13,.36) 100%)}
 .game-map-stage,.training-game-canvas,.game-map-labels{position:absolute;inset:0;width:100%;height:100%}.training-game-canvas{display:block;cursor:grab}.training-game-canvas:active{cursor:grabbing}.game-map-labels{z-index:4;pointer-events:none;overflow:hidden}.game-map-loading{position:absolute;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:8px;color:#efe5ca;background:radial-gradient(circle,#355b55,#1d3031)}.game-map-loading span{width:48px;height:48px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--game-brass);border-radius:50%;animation:game-spin 1s linear infinite}.game-map-loading b{font-size:15px}.game-map-loading small{font-size:9px;color:#b9c9c2}.game-map-shell.is-ready .game-map-loading{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}@keyframes game-spin{to{transform:rotate(360deg)}}

@@ -1,3 +1,20 @@
+/*
+ * Copyright (C) 2026 leather-handbag
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+
 import { adminClient, authenticatedUser } from "../_shared/client.ts";
 import { handleOptions, jsonResponse } from "../_shared/cors.ts";
 import { fallbackChallenge, hmacCode, inspectProfile, newVerificationCode, normalizeHandle, profileContainsChallenge, type Platform, verifySubmissionChallenge } from "../_shared/training.ts";
