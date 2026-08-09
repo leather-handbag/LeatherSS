@@ -1,11 +1,52 @@
+# dependencies
 node_modules/
+.pnpm-store/
+# build output
 dist/
+build/
+.vite/
+# environment
 .env
 .env.*
 !.env.example
+.env.local
+# local files
 *.local
-.vite/
+# test & coverage
 coverage/
 playwright-report/
 test-results/
+# browser / runtime artifacts and caches
 .artifacts/
+.pnpm-store/
+# databases and journals
+*.db
+*.db-journal
+*.db-wal
+*.sqlite
+*.sqlite3
+# logs
+*.log
+# source maps (may expose source)
+*.map
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# locks (optional)
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+# compiled / cache
+*.pyc
+# secrets / keys
+*.pem
+*.key
+*.p12
+*.crt
+# large binaries
+*.wasm
+
+# keep supabase migrations (SQL) and source files under version control
+!supabase/migrations/
